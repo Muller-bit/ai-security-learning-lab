@@ -2,7 +2,7 @@
 
 A structured documentation of my hands-on study across 7 foundational and advanced AI security courses (~12 hours total), focused on securing Large Language Models (LLMs), agentic workflows (MCP), and AI-driven software development.
 
-> **Focus Area:** Bridging technical AI vulnerabilities (Prompt Injection, Red Teaming, MCP Exploits) with Governance, Risk & Compliance (GRC), operational resilience, and business impact.
+> **Focus Area:** Bridging technical AI vulnerabilities (Prompt Injection, Red Teaming, MCP Exploits) with Governance, Risk & Compliance (GRC), operational resilience and business impact.
 
 ---
 
