@@ -107,4 +107,69 @@ Because new jailbreak techniques emerge constantly, defenses must be layered and
 - **Privilege Restriction:** Limit what actions the AI system is allowed to take (least privilege).
 - **Output Validation:** Check AI responses for policy violations, sensitive data leakage, and signs of overriding instructions before sending output to the user.
 - **Human Verification:** Require **human approval** before executing sensitive or high-impact actions.
-- **Monitoring:** Pay attention to threat intelligence reports to continuously add new mitigations[cite: 7].
+- **Monitoring:** Pay attention to threat intelligence reports to continuously add new mitigations.
+
+## 8. Deep Dive: AI Model Manipulation
+
+- **Definition:** Attacks that target the underlying AI model itself or the data used to train it.
+- **When It Happens:**
+  - During **training or fine-tuning**.
+  - At **inference time** (when processing requests via API).
+- **Two Main Forms:** **Model Poisoning** and **Data Poisoning**.
+- **One-Line Summary:** Model inversion = tricking AI to reveal secrets; stealth attack = tiny hidden poison; defenses = lock the brain, lock the data, test often, watch what it says, keep receipts.
+
+---
+
+### Model Poisoning
+
+- **What It Does:** Corrupts a trained model by targeting its internal structure (the training process directly):
+  - **Model architecture**
+  - **Training code**
+  - **Model parameters**
+- **Techniques Include:**
+  - **Availability attacks** (degrading model usability/performance).
+  - **Integrity (backdoor) attacks** — introducing a hidden backdoor inside the model.
+  - **Adversarial access levels** — depends on the level of access the adversary has to the model:
+    - _Full access_ to the training pipeline (**most dangerous**).
+    - _Limited access_ through an API (**interaction only**).
+- **How Attackers Do It:**
+  - Boosting malicious model updates.
+  - Altering optimization techniques to remain **stealthy**.
+
+---
+
+### Data Poisoning
+
+- **What It Does:** Focuses on the **data** used to train machine learning (ML) models (training datasets).
+- **Types:**
+  - **(a) Backdoor poisoning:** Inserts a backdoor into the model (e.g., spam email treated as legitimate).
+  - **(b) Availability attacks:** Disrupts the usefulness of a system by contaminating its data during training.
+    - _Example 1:_ An autonomous vehicle's training data (images of road signs) is altered during deployment.
+    - _Example 2:_ A chatbot trained on tainted interaction data (hateful speech).
+- **Stealth Attacks ("The Tiny Poison"):** Making a **tiny (small fraction) change** to training data to avoid triggering alarms while still altering the model's behavior (function).
+  - _ELI5:_ Imagine someone changes just 3 dots in a picture book so the robot learns the wrong thing—like thinking a "7" is a "1"—and nobody notices because the change is so small. Quiet, tiny tampering that hides itself.
+
+---
+
+### Model Inversion Attacks ("The Guess-Your-Face Trick")
+
+- **What It Does:** Tricks an AI system into revealing secret or sensitive training data—such as reconstructing images of **public figures** or **private individuals** from a facial recognition model.
+- **ELI5:** Imagine a robot learned what people look like from a big photo book. A sneaky person keeps asking the robot questions until it accidentally draws a secret person's face from the book—tricking the AI into revealing private things it learned.
+
+---
+
+### Mitigation Methods & Plain-English Translation
+
+- **Protect the Model:** Secure training pipelines, model architecture, and configurations using **identity, network, and data security controls**.
+- **Protect the Data:** Restrict access using **access control** and **data governance**; validate **data provenance** and run **integrity checks**.
+- **Test the Model:** Evaluate model behavior **before and after** training/updates.
+- **Watch for Outputs:** Monitor outputs for anomalies, leakage, or signs of manipulation.
+- **ML-BOM (Machine Learning Bill of Materials):** Track the origin and transformation of data and models throughout the pipeline to maintain an **audit trail**.
+
+| Control               | Plain-English / ELI5 Analogy                                  |
+| :-------------------- | :------------------------------------------------------------ | --------- |
+| **Protect the model** | Only trusted grown-ups can touch the robot's brain.           |
+| **Protect the data**  | Lock the photo book; check nobody scribbled in it.            |
+| **Test the model**    | Give the robot a quiz before and after to spot weird changes. |
+| **Watch outputs**     | Listen to what the robot says—stop it if it leaks secrets.    |
+| **ML-BOM**            | Keep a receipt showing where every photo and part came from.  | [cite: 8] |
