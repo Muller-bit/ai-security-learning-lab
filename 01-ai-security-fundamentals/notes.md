@@ -167,9 +167,63 @@ Because new jailbreak techniques emerge constantly, defenses must be layered and
 - **ML-BOM (Machine Learning Bill of Materials):** Track the origin and transformation of data and models throughout the pipeline to maintain an **audit trail**.
 
 | Control               | Plain-English / ELI5 Analogy                                  |
-| :-------------------- | :------------------------------------------------------------ | --------- |
+| :-------------------- | :------------------------------------------------------------ |
 | **Protect the model** | Only trusted grown-ups can touch the robot's brain.           |
 | **Protect the data**  | Lock the photo book; check nobody scribbled in it.            |
 | **Test the model**    | Give the robot a quiz before and after to spot weird changes. |
 | **Watch outputs**     | Listen to what the robot says—stop it if it leaks secrets.    |
-| **ML-BOM**            | Keep a receipt showing where every photo and part came from.  | [cite: 8] |
+| **ML-BOM**            | Keep a receipt showing where every photo and part came from.  |
+
+## 9. Deep Dive: AI Data Exfiltration
+
+- **Definition:** The unauthorized extraction of an AI model's weights/architecture, its training datasets, or the sensitive data shared during live user interactions.
+- **The Dual-Use Twist:** AI acts simultaneously as the **thief's tool** (helping attackers automate and accelerate data theft) and the **guard** (helping defenders detect anomalous behavior in real time).
+- **One-Line Summary:** Data exfiltration = stealing the brain (model), the study books (training data), or the secrets you whispered (interaction data). Defenses = lock doors, label secrets, encrypt, delete old logs, sanitize inputs, watch behavior, and rate-limit questions.
+
+---
+
+### The 3 Types of AI Data Exfiltration
+
+| Type                                                         | What Gets Stolen                                                           | Attack Methods                                                                                                                                                               | ELI5 Analogy                                                                                |
+| :----------------------------------------------------------- | :------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------ |
+| **1. Model Exfiltration** _(The Brain)_                      | Model weights, parameters, or behavior                                     | **Direct grab** (unsecured cloud storage), **Model stealing** (10,000+ API queries to rebuild a copy), **Side-channel attacks** (measuring response times, memory, or power) | Someone copies your favorite toy robot by watching it and asking it lots of questions.      |
+| **2. Training Data Exfiltration** _(The Study Books)_        | Private datasets (medical records, photos, internal docs)                  | **Membership inference** (asking if a specific record was in the training set until the AI leaks it)                                                                         | Someone peeks at the secret photo album you used to teach the robot.                        |
+| **3. Interaction Data Exfiltration** _(Secrets During Chat)_ | Live user prompts, RAG files, attachments, API payloads _(most dangerous)_ | **Log stealing**, **Prompt injection / XPIA**, **Tool-call sniffing** (intercepting data between apps), **Saved chat exposure**                                              | Every time you whisper secrets to the robot, someone listens in or reads the robot's diary. |
+
+---
+
+### Mitigation Strategy & Plain-English Controls
+
+| Security Control          | Technical Purpose                                            | ELI5 Analogy                                                                 |
+| :------------------------ | :----------------------------------------------------------- | :--------------------------------------------------------------------------- |
+| **Least Privilege**       | Restrict AI and agent permissions to only required resources | Only give the robot keys to rooms it needs.                                  |
+| **Data Classification**   | Label sensitive data so policies and DLP can enforce rules   | Put "SECRET" stickers on important papers so guards watch them.              |
+| **Zero Trust**            | Verify every request continuously; never trust by default    | Trust nobody by default—check ID every time.                                 |
+| **Encryption**            | Protect data in transit (TLS) and at rest                    | Lock data in a safe so only key holders can read it.                         |
+| **Retention Policy**      | Automatically purge old conversation logs and history        | Delete old diaries so nobody can steal them later.                           |
+| **Input Sanitization**    | Inspect and strip malicious instructions before execution    | Check messages before the robot acts on them _(e.g., XPIA browser defense)_. |
+| **Behavioral Monitoring** | Detect abnormal access patterns or bulk data retrieval       | Watch the robot—if it suddenly grabs lots of files, sound the alarm.         |
+| **Rate Limiting**         | Cap API query volumes per user/IP to stop model cloning      | Only let people ask 10 questions/minute so nobody can copy the brain.        |
+
+---
+
+### Key Vocabulary Glossary (First-Principles / ELI5)
+
+| Term                                       | Plain-English / ELI5 Explanation                                                                    | Security Relevance                                                      |
+| :----------------------------------------- | :-------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------- |
+| **Model's API**                            | The robot's mailbox—slide a question in, get an answer out without entering the room.               | Primary attack surface for model stealing, abuse, and rate-limiting.    |
+| **Response Times**                         | How many seconds the robot takes to reply.                                                          | Side-channel clue; timing differences can reveal internal architecture. |
+| **Memory Usage**                           | How much desk space the robot uses while working.                                                   | Side-channel clue; attackers infer internal state from resource spikes. |
+| **Power Consumption**                      | How much electricity the robot burns while thinking.                                                | Side-channel clue; heavier compute reveals processing behavior.         |
+| **Datasets**                               | The big box of labeled practice cards used to teach the robot.                                      | High-value IP/PII target; leaking it exposes private records.           |
+| **RAG** _(Retrieval-Augmented Generation)_ | Before answering, the robot runs to the file cabinet, grabs relevant papers, and answers from them. | Expands the blast radius; sensitive company docs can leak via prompts.  |
+| **Tool Calls**                             | The robot phones an external helper (email, DB, API) to do a job.                                   | Data travels between systems; vulnerable to eavesdropping and sniffing. |
+| **File Attachment**                        | Stapling a PDF, spreadsheet, or doc to your question for the robot to read.                         | Common vector for **indirect prompt injection (XPIA)** and data leaks.  |
+| **Intercepts API Calls**                   | A thief snatches the note from the mailbox slot while it's traveling.                               | Man-in-the-middle (MitM) risk if traffic isn't encrypted.               |
+| **API Query Volumes**                      | Counting how many notes someone slides through the mailbox over time.                               | Spikes (e.g., 100,000/hr) signal automated model-stealing attempts.     |
+
+---
+
+### Business & GRC Takeaway
+
+- _Interaction data exfiltration via RAG, tool calls, and saved chat logs is the highest immediate risk for enterprises adopting AI agents. Enforcing data classification, log retention limits, encryption in transit, and API rate limiting directly mitigates GDPR/IP exposure and satisfies audit requirements._
