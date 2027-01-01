@@ -226,4 +226,57 @@ Because new jailbreak techniques emerge constantly, defenses must be layered and
 
 ### Business & GRC Takeaway
 
-- _Interaction data exfiltration via RAG, tool calls, and saved chat logs is the highest immediate risk for enterprises adopting AI agents. Enforcing data classification, log retention limits, encryption in transit, and API rate limiting directly mitigates GDPR/IP exposure and satisfies audit requirements._
+- \_Interaction data exfiltration via RAG, tool calls, and saved chat logs is the highest immediate risk for enterprises adopting AI agents. Enforcing data classification, log retention limits, encryption in transit, and API rate limiting directly mitigates GDPR/IP exposure and satisfies audit requirements.
+
+## 10. AI Overreliance (Human Behavioral Risk)
+
+> **One-Line Summary:** Overreliance = trusting a fast, confident robot without checking its work. The AI doesn't _know_ truth—it just predicts words that sound right. Defend against it with confidence meters, source citations, human approval, warnings, training, and small "did you check?" speed bumps.
+
+### Technical Overview
+
+- **Definition:** Accepting AI output as correct without critical analysis or independent verification. Unlike prompt injection or poisoning, **no adversary attacks the system**—it is a human behavioral vulnerability that can equally damage an organization's security posture.
+- **The Core Flaw ("Sounds True, Is False"):** Generative AI models produce text from statistical patterns, stating **fabricated facts with the exact same confidence as verified truth**.
+  - _Examples:_ Inventing a non-existent legal case; recommending a plausible-sounding security configuration with a critical flaw; summarizing a document while omitting or inventing details.
+
+### Plain-English / ELI5 Analogy ("Trusting the Robot Too Much")
+
+Imagine your robot helper gives you homework answers **super fast and super confident**. You just copy them without checking. Nobody tricked the robot—you just trusted it too much, and now you fail the test.
+
+---
+
+### Why AI Overreliance Is a Security Risk
+
+| Risk                           | Technical & Security Impact                                                                       | ELI5 Version                                                        |
+| :----------------------------- | :------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------ |
+| **Unverified Decisions**       | Teams act on AI-generated security assessments without checking, leading to flawed actions.       | Robot says "this is safe," you believe it, wrong move.              |
+| **Missed Errors in AI Code**   | Developers copy AI-generated code into production without review, introducing bugs or data leaks. | You copy the robot's code without reading it → secret bugs slip in. |
+| **Automation Bias**            | People favor fast, confident AI suggestions over their own judgment, missing obvious errors.      | Robot sounds confident → your brain says "must be right!"           |
+| **Erosion of Human Expertise** | Deferring to AI consistently causes teams to lose independent evaluation skills.                  | Always asking the robot → your team slowly forgets how to think.    |
+
+---
+
+### Mitigating Overreliance (Defense-in-Depth)
+
+| Layer                    | Technical / Process Control                                                                                                                                     | ELI5 Version                                                                                                             |
+| :----------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| **Technical Controls**   | **Confidence indicators**, **source citations**, **human-in-the-loop (HITL)** for high-stakes actions (security, finance, medical), and **output disclaimers**. | Show a confidence meter, show the book page, make a human approve big moves, and add a "please verify" label.            |
+| **User Education**       | Train users that AI makes mistakes; teach teams to spot plausible fabrications; define **verification policies**; raise awareness of **automation bias**.       | Remind everyone the robot makes mistakes, teach how to spot "sounds right, is wrong," and set rules for double-checking. |
+| **UX Design Strategies** | **Explanations**, **customization options**, **feedback mechanisms**, and **friction by design** (extra confirmation before consequential actions).             | Show its reasoning, let users tweak settings, collect feedback, and add small "Did you check this? ✅" speed bumps.      |
+
+> **Key Research Finding:** Simply showing AI-generated _explanations_ does **not** significantly reduce overreliance—people accept plausible-sounding explanations without questioning them. Multiple mitigation layers must work together.
+
+---
+
+### Business & GRC Takeaway
+
+- _AI overreliance turns statistical errors into operational, legal, and compliance failures. Governance policies must enforce **Human-in-the-Loop (HITL)** sign-off for high-risk decisions, mandate code review for AI-generated code, and keep humans accountable for final outcomes._
+
+---
+
+### Self-Check Quiz (Quick Review)
+
+1. **What makes AI overreliance different from prompt injection or model poisoning?** _(Answer: It's a human behavioral risk, not an attack by an adversary.)_
+2. **Why can generative AI state a fake fact confidently?** _(Answer: It predicts words from statistical patterns and doesn't "know" truth.)_
+3. **Which cognitive bias makes people favor fast, confident AI suggestions over their own judgment?** _(Answer: Automation bias.)_
+4. **Which UX design trick adds a small "Did you review this?" step before a high-stakes action?** _(Answer: Friction by design.)_
+5. **True or False:** Showing an AI's explanation alone is enough to stop overreliance. _(Answer: False.)_
